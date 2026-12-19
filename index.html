@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only inline code and styles are required. Outbound links remain user initiated. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Adithya Kumar Jha | Software Engineer</title>
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    let preference;
+    try { preference = localStorage.getItem('profile-theme'); } catch {}
+    if (!['light', 'dark'].includes(preference)) preference = null;
+    root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --page: #f9f6ef;
+      --card: #fffefa;
+      --ink: #302133;
+      --body: #594953;
+      --muted: #77616a;
+      --accent: #a0492c;
+      --line: #efe1d8;
+      --badge: #fbeadd;
+      --badge-text: #873f2c;
+      --shadow: 0 18px 50px #49391a15, 0 2px 6px #49391a09;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #090f20;
+      --card: #171a34;
+      --ink: #f5f7ff;
+      --body: #d0dbef;
+      --muted: #a9bbd8;
+      --accent: #c7b6ff;
+      --line: #343554;
+      --badge: #302c55;
+      --badge-text: #ded4ff;
+      --shadow: 0 22px 60px #0006, 0 0 0 1px #ffffff0d;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    main {
+      width: min(100%,480px);
+      text-align: center;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .cover {
+      display: block;
+      width: 100%;
+      image-rendering: pixelated;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 94px;
+      aspect-ratio: 1;
+      margin: -39px auto 14px;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: #44283d;
+      color: white;
+      letter-spacing: 1px;
+      position: relative;
+      font: 500 29px Georgia, serif;
+      box-shadow: inset 0 0 0 2px #ffffff18;
+    }
+    .details {
+      padding: 0 clamp(18px,5vw,38px) 32px;
+    }
+    h1 {
+      margin: 0;
+      letter-spacing: -1px;
+      font: 600 clamp(24px,6.6vw,33px)/1.2 Georgia, serif;
+    }
+    .role {
+      margin: 7px 0 9px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .intro {
+      margin: 20px auto 22px;
+      color: var(--body);
+      line-height: 1.65;
+      font-size: 15.5px;
+      max-width: 37ch;
+    }
+    h2 {
+      border-top: 1px solid var(--line);
+      padding-top: 19px;
+      margin: 0 0 14px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    li {
+      background: var(--badge);
+      color: var(--badge-text);
+      padding: 8px 13px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .avatar {
+      background: #393060;
+    }
+    main > button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #ffffff66;
+      background: var(--card);
+      color: #44283d;
+      box-shadow: 0 4px 12px #09143026;
+      cursor: pointer;
+    }
+
+    main > button:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 7px #19142e; }
+    main > button svg { grid-area: 1 / 1; }
+    .sun { color: #ffd27c; }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon {
+      opacity: 0;
+      transform: rotate(-65deg) scale(.4);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      main > button:hover { transform: scale(1.06); }
+      body, main, .avatar, .role, .location, .intro, h2, li, button, button svg {
+        transition: background-color .35s, color .35s, border-color .35s,
+                    box-shadow .35s, opacity .35s, transform .3s;
+      }
+    }
+    .contacts {
+      display:grid;
+      grid-template-columns:1fr 1.4fr 44px 44px;
+      gap:8px;
+      margin-top:24px;
+    }
+    .contacts > * {
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      min-height:46px; padding:0 4px; border-radius:13px;
+      font:600 13px "Segoe UI",system-ui,sans-serif;
+      background:var(--card); color:var(--ink); border:1px solid var(--line);
+      text-decoration:none; cursor:pointer;
+    }
+    .contacts #email { background:var(--accent); color:var(--card); border-color:transparent; }
+    .contacts svg { width:18px; height:18px; flex:none; }
+    .contacts > :hover { box-shadow:0 4px 10px #0002; border-color:var(--accent); }
+    .contacts > :focus-visible, #manual:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .label { display:none; }
+    #notice {
+      position:fixed; z-index:2; bottom:24px; left:50%; transform:translateX(-50%);
+      padding:12px 20px; border-radius:14px; background:var(--ink); color:var(--card);
+      font-size:14px; box-shadow:var(--shadow); pointer-events:none; text-align:center;
+    }
+    #notice:empty { padding:0; }
+    #manual { width:100%; margin-top:12px; font-size:16px; padding:8px; }
+    @media(max-width:505px) {
+      .contacts { grid-template-columns:1fr 1.35fr; }
+      .label { display:inline; }
+    }
+    @media (max-width: 365px) {
+      body { padding: 10px; }
+      .details { padding: 0 10px 22px; }
+      .contacts { grid-template-columns: 2fr 3fr; }
+      .contacts > * { font-size: 12px; gap: 4px; }
+      .contacts svg { width: 16px; height: 16px; }
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      .contacts > * { transition:transform .18s,box-shadow .18s,background-color .35s,color .35s,border-color .35s; }
+      .contacts > :hover { transform:translateY(-2px); }
+      .contacts > :active { transform:scale(.96); }
+      #notice:not(:empty) { animation:appear .22s ease-out; }
+      @keyframes appear { from { opacity:0; transform:translate(-50%,10px); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas class="cover" width="240" height="108" aria-hidden="true"></canvas>
+    <button type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/>
+      </svg>
+      <svg class="sun" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+      </svg>
+    </button>
+    <div class="avatar" aria-hidden="true">AKJ</div>
+    <div class="details">
+      <h1>Adithya Kumar Jha</h1>
+      <p class="role">Software Engineer</p>
+      <div class="location">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.8"/>
+        </svg>
+        Bengaluru, India
+      </div>
+      <p class="intro">I build web applications with Python and JavaScript and explore ways to put machine learning to practical use.</p>
+      <h2>Skills</h2>
+      <ul>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>Machine Learning</li>
+      </ul>
+      <div class="contacts" role="group" aria-label="Contact Adithya">
+        <a id="email" href="mailto:adithyakumarjha@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+          </svg>Email Me
+        </a>
+        <a id="download" download="Adithya-Kumar-Jha.vcf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>
+          </svg>Download Contact
+        </a>
+        <button type="button" id="copy" aria-label="Copy Email" title="Copy Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/>
+          </svg><span class="label">Copy Email</span>
+        </button>
+        <a id="github" href="https://github.com/AdithyaKumarJha21" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub (opens in new tab)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.3-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.32 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06a4.5 4.5 0 0 1 1.19 3.1c0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+          </svg><span class="label">GitHub</span>
+        </a>
+      </div>
+      <input id="manual" aria-label="Email address for manual copying" readonly hidden>
+    </div>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+    // Use a small pixel grid and cache the detailed terrain between frames.
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    const foreground = document.createElement('canvas');
+    foreground.width = canvas.width;
+    foreground.height = canvas.height;
+    const shore = foreground.getContext('2d');
+    const terrain = document.createElement('canvas');
+    terrain.width = 240;
+    terrain.height = 72;
+    const land = terrain.getContext('2d');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let night, seed, timer, skyGradient, water, stars, ripples;
+    function random() {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    }
+    function rect(g, color, x, y, w, h) {
+      g.fillStyle = color;
+      g.fillRect(Math.floor(x), Math.floor(y), w, h);
+    }
+    function pine(g,x,y,h,color) {
+      rect(g,color,x,y-h,1,h);
+      for(let i=2;i<h-1;i++) {
+        const r=Math.floor(i*.23*(.55+(i%4)*.15));
+        rect(g,color,x-r,y-h+i,2*r+1,1);
+      }
+    }
+    function ridge(points,shade,light) {
+      let j=1, rough=0;
+      for(let x=0;x<240;x++) {
+        if(x>points[j][0]) j++;
+        const [a,b]=points[j-1], [c,d]=points[j];
+        rough=rough*.72+random()*2-1;
+        const y=Math.floor(b+(d-b)*(x-a)/(c-a)+rough);
+        rect(land,shade,x,y,1,72-y);
+        if((d-b)*(82-x)>0) {
+          const depth=2+Math.floor((1+Math.sin(x*.36+y*.28))*3+random()*3);
+          rect(land,light,x,y,1,depth);
+        }
+      }
+    }
+    function buildScene() {
+      night=root.dataset.theme==='dark';
+      seed=8391;
+      land.clearRect(0,0,240,72);
+      const sky = night ? ['#121444','#34276a','#71489e','#ce86bd'] :
+                  ['#ef7863','#ffa066','#ffca87','#ffe5a6'];
+      water=night ? '#261d60' : '#a74c65';
+      ridge([[0,46],[33,30],[62,52],[76,48],[96,56],[124,36],[139,46],[161,24],[192,47],[220,32],[240,45]],
+        night?'#7954aa':'#de7664',night?'#ce9fdf':'#ffb46e');
+      ridge([[0,27],[18,42],[34,40],[65,58],[92,65],[114,51],[129,57],[152,45],[168,49],[198,29],[226,50],[240,38]],
+        night?'#50378b':'#ac5061',night?'#9164bd':'#e78464');
+      ridge([[0,47],[28,51],[46,61],[78,70],[110,66],[137,61],[152,64],[181,52],[209,55],[240,38]],
+        night?'#302566':'#773956',night?'#503489':'#91425a');
+      for(let x=0;x<240;x++) {
+        const y=71-Math.floor(15*Math.pow(Math.abs(x-99)/141,2)+2*Math.cos(x/26));
+        const color=night?'#191844':'#482642';
+        rect(land,color,x,y,1,8);
+        if(random()<.55) pine(land,x,y+1,Math.floor(3+random()*(73-y)),color);
+      }
+      stars=Array.from({length:85},()=>[random()*240,random()*47,random()*6.28]);
+      ripples=Array.from({length:155},()=>[random()*240,random()*36,random()*6.28]);
+      // These layers only change when the palette changes.
+      shore.clearRect(0, 0, 240, 108);
+      seed=443;
+      for(const side of [0,1]) {
+        const color=night?'#0b102a':'#301e36';
+        for(let i=0;i<66;i++) {
+          const x=side?239-i:i;
+          const y=80+Math.floor(i*.42+random()*3);
+          rect(shore,color,x,y,1,32);
+          if(i%4===0) pine(shore,x,y+2,Math.floor((66-i)*(.2+random()*.56)),color);
+        }
+        for(const [x,h] of [[6,63],[19,48],[33,36],[46,19]])
+          pine(shore,side?239-x:x,86+x*.42,h+(side?5:0),color);
+      }
+      const gradient = ctx.createLinearGradient(0, 0, 0, 72);
+      sky.forEach((color, i) => gradient.addColorStop(i / 3, color));
+      skyGradient = gradient;
+      paint(motion.matches ? 0 : performance.now() / 1000);
+    }
+
+    function paint(t) {
+      rect(ctx, skyGradient, 0, 0, 240, 72);
+      if(night) stars.forEach(([x,y,p],i)=>{
+        ctx.globalAlpha=.65+.35*Math.sin(t*1.8+p);
+        rect(ctx,'#fff6ef',x,y,1,1);
+        if(i%13===0) {
+          ctx.globalAlpha*=.55;
+          rect(ctx,'white',x-1,y,3,1);
+          rect(ctx,'white',x,y-1,1,3);
+        }
+      });
+      ctx.globalAlpha=1;
+      // Layered halos and a pixel-stepped solar or lunar disc.
+      for(const r of [27,21,16,12]) {
+        ctx.globalAlpha=r===12?1:.12;
+        for(let y=-r;y<=r;y++) {
+          const w=Math.round(Math.sqrt(r*r-y*y));
+          rect(ctx,night?'#fff4d9':'#fff9bc',82-w,37+y,2*w+1,1);
+        }
+      }
+      for(const [x,y,s] of [[-9,16,1],[106,25,.6],[169,12,.8],[39,42,.5],[201,36,.7]]) {
+        const left=(x+70+t*s)%310-70;
+        ctx.globalAlpha=night ? .33 : .68;
+        for(const [dx,dy,w,h] of [[0,0,51,1],[7,-2,32,2],[16,-4,13,2],[24,-6,9,5],[30,-3,14,3],[55,0,6,1]])
+          rect(ctx,night?'#ac83d5':'#ffe0a3',left+dx,y+dy,w,h);
+      }
+      ctx.globalAlpha=1;
+      ctx.drawImage(terrain,0,0);
+      // Mirror the shoreline in horizontal strips with small wave offsets.
+      for(let y=0;y<36;y++) {
+        const shift=Math.round(Math.sin(y*2+t*1.7)*(1+y*.08));
+        ctx.drawImage(canvas,4+shift,71-y,232,1,0,72+y,240,1);
+        ctx.globalAlpha=.24+y*.012;
+        rect(ctx,water,0,72+y,240,1);
+        ctx.globalAlpha=.8;
+        const w=3+Math.floor(4*(1+Math.sin(y*7+t)));
+        if(y%3!==1) rect(ctx,night?'#edd8ff':'#ffdf8a',82-w+shift*2,72+y,2*w,1);
+        ctx.globalAlpha=1;
+      }
+      for(const [x,y,p] of ripples) {
+        ctx.globalAlpha=.23+.15*Math.cos(t*1.5+p);
+        rect(ctx,night?'#c7afff':'#ffe4a9',x+3*Math.sin(t+p),72+y,2+Math.floor(p),1);
+      }
+      ctx.globalAlpha=1;
+      ctx.drawImage(foreground, 0, 0);
+    }
+    // Limit the pixel animation to about 15 fps and stop scheduling when hidden.
+    let lastFrame = 0;
+    function animate(now) {
+      if (now - lastFrame >= 65) {
+        paint(now / 1000);
+        lastFrame = now;
+      }
+      timer = requestAnimationFrame(animate);
+    }
+    function syncMotion() {
+      cancelAnimationFrame(timer);
+      if (document.hidden) return;
+      if (motion.matches) paint(0);
+      else timer = requestAnimationFrame(animate);
+    }
+    motion.addEventListener('change',syncMotion);
+    document.addEventListener('visibilitychange',syncMotion);
+
+    const toggle = document.querySelector('main > button');
+    function renderTheme() {
+      const theme = preference || (systemTheme.matches ? 'dark' : 'light');
+      root.dataset.theme = theme;
+      buildScene();
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    renderTheme();
+    syncMotion();
+    systemTheme.addEventListener('change', () => { if (!preference) renderTheme(); });
+    toggle.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      renderTheme();
+      try { localStorage.setItem('profile-theme', preference); } catch {}
+    });
+
+    // Keep the initials in sync when the profile name changes.
+    const nameParts = document.querySelector('h1').textContent.trim().split(/\s+/);
+    document.querySelector('.avatar').textContent =
+      nameParts.map(part => part[0]).join('').toUpperCase();
+
+    const byId = id => document.getElementById(id);
+    const email = byId('email').href.slice(7);
+    // vCard 3.0 requires CRLF separators and a final line break.
+    const vcard = [
+      'BEGIN:VCARD', 'VERSION:3.0', 'N:Jha;Adithya;Kumar;;',
+      'FN:' + nameParts.join(' '), 'TITLE:' + document.querySelector('.role').textContent,
+      'EMAIL;TYPE=INTERNET:' + email, 'URL:' + byId('github').href, 'END:VCARD', ''
+    ].join('\r\n');
+    byId('download').href = URL.createObjectURL(new Blob([vcard], {type:'text/vcard;charset=utf-8'}));
+
+    // Reuse the same URL for repeated downloads, including back/forward cache restores.
+    window.addEventListener('pagehide', event => {
+      if (!event.persisted) URL.revokeObjectURL(byId('download').href);
+    });
+
+    let dismiss;
+    byId('copy').addEventListener('click', async () => {
+      const field = byId('manual');
+      const notice = byId('notice');
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        // Leave the address selected for manual copying if both APIs fail.
+        field.value = email;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) byId('copy').focus();
+      }
+      field.hidden = copied;
+      clearTimeout(dismiss);
+      notice.textContent = copied ? 'Email copied!' : 'Copy the selected email address manually.';
+      dismiss = setTimeout(() => notice.textContent = '', copied ? 2200 : 4000);
+    });
+  </script>
+</body>
+</html>
